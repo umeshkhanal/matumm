@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'Matumm Tech',
 
-  url: (import.meta.env.VITE_SITE_URL || 'https://matumm.com').replace(/\/$/, ''),
+  url: 'https://matumm.com',
 
   tagline: 'Building Intelligent Businesses.',
 
@@ -11,7 +11,7 @@ export const SITE = {
   shortDescription:
     'An AI and business technology company building intelligent software, business systems and digital solutions.',
 
-  ogImage: '/og-image.png',
+  ogImage: '/preview.png',
 
   logoMarkSrc: null,
 };
