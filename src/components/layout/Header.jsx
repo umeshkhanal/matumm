@@ -38,6 +38,7 @@ function Dropdown({ label, to, items, footer, onWhite }) {
     >
       <NavLink
         to={to}
+        end
         className={({ isActive }) =>
           cx(
             "relative inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[13px] font-medium uppercase tracking-[0.18em] transition-colors duration-300",
@@ -74,29 +75,44 @@ function Dropdown({ label, to, items, footer, onWhite }) {
           >
             <div className="rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl shadow-slate-900/15">
               {items.map((item) => (
-                <Link
+                <NavLink
                   key={item.to}
                   to={item.to}
+                  end
                   onClick={() => setOpen(false)}
-                  className="flex gap-3 rounded-xl p-3 transition hover:bg-slate-50"
+                  className={({ isActive }) =>
+                    cx(
+                      "flex gap-3 rounded-xl p-3 transition",
+                      isActive ? "bg-red-50" : "hover:bg-slate-50",
+                    )
+                  }
                 >
-                  {item.icon && (
-                    <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600">
-                      <item.icon
-                        className="h-[18px] w-[18px]"
-                        aria-hidden="true"
-                      />
-                    </span>
+                  {({ isActive }) => (
+                    <>
+                      {item.icon && (
+                        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600">
+                          <item.icon
+                            className="h-[18px] w-[18px]"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      )}
+                      <span>
+                        <span
+                          className={cx(
+                            "block text-sm font-semibold",
+                            isActive ? "text-red-600" : "text-slate-900",
+                          )}
+                        >
+                          {item.label}
+                        </span>
+                        <span className="mt-0.5 block text-[13px] leading-snug text-slate-500">
+                          {item.description}
+                        </span>
+                      </span>
+                    </>
                   )}
-                  <span>
-                    <span className="block text-sm font-semibold text-slate-900">
-                      {item.label}
-                    </span>
-                    <span className="mt-0.5 block text-[13px] leading-snug text-slate-500">
-                      {item.description}
-                    </span>
-                  </span>
-                </Link>
+                </NavLink>
               ))}
               {footer}
             </div>
@@ -112,6 +128,10 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
   const products = visibleProducts();
+
+  /* Single shared condition: header is in its white state when scrolled OR
+     when the mobile menu is open at the top of the page. */
+  const headerScrolled = scrolled || mobileOpen;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -140,7 +160,9 @@ export default function Header() {
     <header
       className={cx(
         "fixed inset-x-0 top-0 z-40 transition-all duration-500",
-        scrolled ? " bg-white/95 shadow-sm backdrop-blur-md" : "bg-transparent",
+        headerScrolled
+          ? "bg-white/95 shadow-sm backdrop-blur-md"
+          : "bg-transparent",
       )}
     >
       <a
@@ -164,7 +186,7 @@ export default function Header() {
                 label={item.label}
                 to={item.to}
                 items={serviceItems}
-                onWhite={scrolled}
+                onWhite={headerScrolled}
                 footer={
                   <Link
                     to="/services"
@@ -184,10 +206,10 @@ export default function Header() {
                     cx(
                       "relative rounded-lg px-3 py-2 text-[13px] font-medium uppercase tracking-[0.18em] transition-colors duration-300",
                       isActive
-                        ? scrolled
+                        ? headerScrolled
                           ? NAV_ACTIVE_ON_WHITE
                           : NAV_ACTIVE_ON_HERO
-                        : scrolled
+                        : headerScrolled
                           ? NAV_ON_WHITE
                           : NAV_ON_HERO,
                     )
@@ -207,7 +229,7 @@ export default function Header() {
                 label: p.name,
                 description: p.summary,
               }))}
-              onWhite={scrolled}
+              onWhite={headerScrolled}
             />
           )}
         </ul>
@@ -226,8 +248,8 @@ export default function Header() {
         <button
           type="button"
           className={cx(
-            "inline-flex h-10 w-10 items-center justify-center rounded-lg transition-colors lg:hidden",
-            scrolled || mobileOpen
+            "inline-flex h-10 w-10 items-center justify-center rounded-lg transition-colors duration-300 lg:hidden",
+            headerScrolled
               ? "text-slate-900 hover:bg-slate-100"
               : "text-white hover:bg-white/10",
           )}
@@ -237,9 +259,9 @@ export default function Header() {
           aria-controls="mobile-menu"
         >
           {mobileOpen ? (
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" stroke="currentColor" />
           ) : (
-            <Menu className="h-5 w-5" />
+            <Menu className="h-5 w-5" stroke="currentColor" />
           )}
         </button>
       </nav>
@@ -259,7 +281,7 @@ export default function Header() {
                   <li key={item.to}>
                     <NavLink
                       to={item.to}
-                      end={item.to === "/"}
+                      end={item.to === "/" || item.hasMenu}
                       className={({ isActive }) =>
                         cx(
                           "block rounded-lg px-3 py-3 text-sm uppercase tracking-[0.18em] transition-colors",
@@ -275,12 +297,20 @@ export default function Header() {
                       <ul className="mb-2 ml-3 border-l border-slate-200 pl-3">
                         {SERVICES.map((s) => (
                           <li key={s.slug}>
-                            <Link
+                            <NavLink
                               to={`/services/${s.slug}`}
-                              className="block py-2 text-sm text-slate-500 hover:text-red-600"
+                              end
+                              className={({ isActive }) =>
+                                cx(
+                                  "block py-2 text-sm transition-colors",
+                                  isActive
+                                    ? "font-semibold text-red-600"
+                                    : "text-slate-500 hover:text-red-600",
+                                )
+                              }
                             >
                               {s.title}
-                            </Link>
+                            </NavLink>
                           </li>
                         ))}
                       </ul>
