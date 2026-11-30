@@ -108,11 +108,18 @@ export function Hero() {
             We engineer intelligent software, AI-powered solutions and connected
             business systems that help organizations work smarter and grow
             faster.
+            <Link
+              to="/contact"
+              className="ml-1 sm:hidden inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-cyan-300 transition-colors hover:text-white sm:ml-2"
+            >
+              Let&apos;s Talk
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </motion.p>
 
           <motion.div
             {...fade(0.7)}
-            className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4"
+            className="mt-8 hidden sm:flex flex-wrap items-center gap-3 sm:gap-4"
           >
             <Link
               to="/services"
@@ -328,7 +335,6 @@ export function WhatWeDo() {
             </p>
           </Reveal>
         </div>
-
 
         <ServiceExplorer />
       </div>
