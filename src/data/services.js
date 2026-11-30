@@ -1,110 +1,341 @@
 import {
-  BrainCircuit, Bot, Building2, Cloud, Code2, Cpu, Database, Globe, Layers,
-  LineChart, RefreshCcw, ShieldCheck, Sparkles, Workflow,
+  BrainCircuit,
+  Bot,
+  Building2,
+  Cloud,
+  CloudCog,
+  Code2,
+  Cpu,
+  Database,
+  Globe,
+  Layers,
+  LineChart,
+  RefreshCcw,
+  ShieldCheck,
+  Sparkles,
+  Workflow,
+  Blocks,
+  Network,
 } from 'lucide-react';
 
 /**
- * Service catalogue — single source of truth.
- * Add a new object here and it appears on the homepage, the Services page,
- * the footer and gets its own /services/:slug page.
+ * Core service catalogue.
+ * Single source of truth for all service-related pages.
  *
- * Per service:
- *  slug, icon, title, shortTitle, summary, intro, capabilities, outcomes  (existing)
- *  heroLabel  – text after "Our Services /" in the detail-page eyebrow
- *  heroLines  – hero headline, one entry per line (heroTitle is derived from it)
- *  heroDescription – optional; the hero falls back to `summary`
- *  visual.icons – icons placed around the service icon in the hero composition
+ * Five core services:
+ * 1. AI Solutions
+ * 2. Software Development
+ * 3. ERP & Business Systems
+ * 4. Automation
+ * 5. Cloud & Integration
  */
+
 const RAW_SERVICES = [
+  // 01. ARTIFICIAL INTELLIGENCE
   {
     slug: 'artificial-intelligence',
+    id: 'ai',
     icon: BrainCircuit,
     title: 'Artificial Intelligence Solutions',
     shortTitle: 'AI Solutions',
+
     summary:
-      'AI applications, agents and automation that turn your data and documents into faster decisions and less manual work.',
+      'Intelligent applications, AI agents and machine learning solutions that transform business data into actionable insights and smarter decisions.',
+
     intro:
-      'We design and build practical AI systems that fit how your business already works, from intelligent assistants grounded in your own knowledge to agents that carry out multi-step processes. Every solution is built around a measurable business outcome, not technology for its own sake.',
-    heroLabel: 'Artificial Intelligence',
+      'We design and develop practical AI solutions that help businesses work smarter. From intelligent assistants and generative AI applications to custom machine learning models and multi-agent systems, we bring artificial intelligence into real business workflows.',
+
+    heroLabel: 'AI Solutions',
     heroLines: ['Intelligence That Works', 'With Your Business.'],
-    visual: { icons: [Cpu, Database, Workflow, Bot, Sparkles, ShieldCheck] },
+
+    visual: {
+      icons: [Cpu, Database, Workflow, Bot, Sparkles, ShieldCheck],
+    },
+
     capabilities: [
-      { title: 'AI-powered applications', text: 'Web and internal tools with AI features built in from the start.' },
-      { title: 'AI agents and multi-agent systems', text: 'Agents that plan, use tools and coordinate to complete business tasks.' },
-      { title: 'Machine learning solutions', text: 'Forecasting, classification and recommendation models trained on your data.' },
-      { title: 'Generative AI integration', text: 'Large language models integrated safely into products and workflows.' },
-      { title: 'Retrieval-Augmented Generation (RAG)', text: 'Assistants that answer from your documents and policies, with sources.' },
-      { title: 'Intelligent document processing', text: 'Extract, classify and validate data from invoices, forms and contracts.' },
-      { title: 'Business process automation', text: 'Automate repetitive, rules-based work across your systems.' },
-      { title: 'AI consulting and integration', text: 'Identify where AI creates value and plan a responsible rollout.' },
+      {
+        title: 'AI-powered applications',
+        text: 'Intelligent web applications with AI capabilities integrated into business operations.',
+      },
+      {
+        title: 'AI agents and multi-agent systems',
+        text: 'Autonomous agents that plan, use tools and coordinate to complete complex tasks.',
+      },
+      {
+        title: 'Machine learning solutions',
+        text: 'Predictive analytics, classification, recommendation and custom ML models.',
+      },
+      {
+        title: 'Generative AI integration',
+        text: 'Integrate modern language models into applications, products and workflows.',
+      },
+      {
+        title: 'Retrieval-Augmented Generation',
+        text: 'Knowledge assistants that retrieve accurate answers from your documents and business data.',
+      },
+      {
+        title: 'Intelligent document processing',
+        text: 'Extract, classify and validate information from invoices, forms and business documents.',
+      },
+      {
+        title: 'Computer vision solutions',
+        text: 'Image recognition, object detection and visual intelligence applications.',
+      },
+      {
+        title: 'AI consulting and integration',
+        text: 'Identify practical AI opportunities and implement solutions around measurable business goals.',
+      },
     ],
-    outcomes: ['Less time spent on repetitive tasks', 'Faster, better-informed decisions', 'Knowledge that is easy to find and use'],
-  },
-  {
-    slug: 'business-software',
-    icon: Building2,
-    title: 'Business and Financial Software',
-    shortTitle: 'Business Software',
-    summary:
-      'Business management, finance, accounting and inventory systems built around the way your organisation actually operates.',
-    intro:
-      'Off-the-shelf tools rarely match local regulations, workflows and reporting needs. We build business and financial software that gives you accurate numbers, clear control over operations and room to grow.',
-    heroLabel: 'Business Software',
-    heroLines: ['Better Control.', 'Smarter Business Operations.'],
-    visual: { icons: [LineChart, Database, Workflow, Layers, ShieldCheck, Cloud] },
-    capabilities: [
-      { title: 'Business management systems', text: 'Centralise sales, purchasing, customers and operations in one place.' },
-      { title: 'Financial management applications', text: 'Track cash flow, budgets, receivables and payables with confidence.' },
-      { title: 'Accounting and reporting solutions', text: 'Reliable ledgers and reports designed for decision-makers and auditors.' },
-      { title: 'Inventory management software', text: 'Real-time stock visibility across locations, with alerts and valuation.' },
-      { title: 'Workflow automation', text: 'Approvals, notifications and hand-offs that run without chasing.' },
-      { title: 'Custom enterprise software', text: 'Purpose-built systems for processes no generic product handles well.' },
+
+    outcomes: [
+      'Smarter and faster business decisions',
+      'Reduced manual research and processing',
+      'Better use of organisational knowledge',
     ],
-    outcomes: ['One reliable source of business data', 'Fewer spreadsheet errors', 'Reporting that is ready when you need it'],
   },
+
+  // 02. SOFTWARE DEVELOPMENT
   {
-    slug: 'web-development',
+    slug: 'software-development',
+    id: 'software',
     icon: Code2,
     title: 'Web and Software Development',
-    shortTitle: 'Web Development',
+    shortTitle: 'Software Development',
+
     summary:
-      'Corporate websites, custom web applications and robust APIs engineered for performance, security and maintainability.',
+      'Modern websites, custom applications and enterprise software engineered for performance, security and long-term scalability.',
+
     intro:
-      'From a fast corporate website to a complex web platform, we engineer software with clean architecture, modern tooling and long-term maintainability in mind.',
-    heroLabel: 'Web Development',
+      'We build digital products that solve real business problems. From professional corporate websites to sophisticated web applications and enterprise platforms, our development approach focuses on clean architecture, reliable performance and maintainable technology.',
+
+    heroLabel: 'Software Development',
     heroLines: ['Software Built Around', 'Your Ambition.'],
-    visual: { icons: [Globe, Database, Cloud, Layers, ShieldCheck, Workflow] },
+
+    visual: {
+      icons: [Globe, Database, Cloud, Layers, ShieldCheck, Network],
+    },
+
     capabilities: [
-      { title: 'Corporate website development', text: 'Fast, accessible and search-friendly websites that represent your brand.' },
-      { title: 'Custom web applications', text: 'Secure, responsive applications tailored to your users and processes.' },
-      { title: 'Backend and API development', text: 'Well-documented APIs and services built with Python and FastAPI.' },
-      { title: 'E-commerce solutions', text: 'Online stores and ordering systems integrated with your operations.' },
-      { title: 'Database design', text: 'Reliable PostgreSQL data models designed for integrity and scale.' },
-      { title: 'Third-party integrations', text: 'Connect payment gateways, messaging, accounting and other services.' },
-      { title: 'Software maintenance', text: 'Updates, monitoring, fixes and improvements after launch.' },
+      {
+        title: 'Corporate website development',
+        text: 'Professional, responsive and search-friendly websites that strengthen your digital presence.',
+      },
+      {
+        title: 'Custom web applications',
+        text: 'Purpose-built applications designed around your business requirements and users.',
+      },
+      {
+        title: 'Enterprise software development',
+        text: 'Scalable software platforms for managing complex organisational operations.',
+      },
+      {
+        title: 'Backend and API development',
+        text: 'Secure backend systems, REST APIs and reliable application architecture.',
+      },
+      {
+        title: 'E-commerce solutions',
+        text: 'Online stores, ordering platforms and digital commerce experiences.',
+      },
+      {
+        title: 'Database design',
+        text: 'Structured and optimised databases designed for data integrity and scalability.',
+      },
+      {
+        title: 'Third-party integrations',
+        text: 'Connect payment gateways, communication tools and external business services.',
+      },
+      {
+        title: 'Software maintenance',
+        text: 'Ongoing updates, improvements, troubleshooting and technical support.',
+      },
     ],
-    outcomes: ['A professional online presence', 'Software that scales with demand', 'Lower long-term maintenance cost'],
+
+    outcomes: [
+      'A stronger and more professional digital presence',
+      'Software tailored to your business',
+      'Reliable platforms built for future growth',
+    ],
   },
+
+  // 03. ERP & BUSINESS SYSTEMS
   {
-    slug: 'digital-transformation',
-    icon: RefreshCcw,
-    title: 'Digital Transformation',
-    shortTitle: 'Digital Transformation',
+    slug: 'erp-business-systems',
+    id: 'erp',
+    icon: Building2,
+    title: 'ERP & Business Systems',
+    shortTitle: 'ERP & Business Systems',
+
     summary:
-      'Move from paper, spreadsheets and legacy systems to connected, cloud-ready digital operations at a pace that suits you.',
+      'Integrated business management, financial, accounting and inventory systems that bring your operations together.',
+
     intro:
-      'Digital transformation is about people and processes as much as technology. We help organisations map how work happens today, choose the right improvements and introduce them step by step.',
-    heroLabel: 'Digital Transformation',
-    heroLines: ['Moving Business Beyond', 'Manual Processes.'],
-    visual: { icons: [Cloud, Workflow, Database, Layers, LineChart, ShieldCheck] },
+      'Managing different business operations through disconnected tools creates unnecessary complexity. We develop and implement integrated business systems that connect finance, sales, purchasing, inventory and daily operations into one organised environment.',
+
+    heroLabel: 'ERP & Business Systems',
+    heroLines: ['One System.', 'Complete Business Control.'],
+
+    visual: {
+      icons: [Building2, Database, LineChart, Layers, ShieldCheck, Workflow],
+    },
+
     capabilities: [
-      { title: 'Business process digitisation', text: 'Replace paper forms and manual records with structured digital workflows.' },
-      { title: 'Legacy software modernisation', text: 'Upgrade or rebuild ageing systems without disrupting the business.' },
-      { title: 'Cloud-based solutions', text: 'Secure, accessible systems your team can use from anywhere.' },
-      { title: 'Technology consulting', text: 'Independent advice on architecture, tooling and technology roadmaps.' },
-      { title: 'System integration', text: 'Connect existing tools so data flows without re-entry.' },
+      {
+        title: 'ERP solutions',
+        text: 'Centralised enterprise resource planning systems for connected business operations.',
+      },
+      {
+        title: 'Business management systems',
+        text: 'Manage customers, sales, purchasing, employees and daily business activities.',
+      },
+      {
+        title: 'Financial management',
+        text: 'Monitor cash flow, budgets, receivables, payables and financial performance.',
+      },
+      {
+        title: 'Accounting and reporting',
+        text: 'Organised financial records, accounting workflows and management reports.',
+      },
+      {
+        title: 'Inventory management',
+        text: 'Track stock levels, warehouse operations, product movements and inventory valuation.',
+      },
+      {
+        title: 'CRM solutions',
+        text: 'Organise customer relationships, leads, communication and sales pipelines.',
+      },
+      {
+        title: 'Custom enterprise systems',
+        text: 'Purpose-built business platforms designed around your operational requirements.',
+      },
+      {
+        title: 'ERP integration and customisation',
+        text: 'Extend existing ERP platforms and connect them with your business applications.',
+      },
     ],
-    outcomes: ['Processes that are visible and measurable', 'Less duplicate data entry', 'A clear technology roadmap'],
+
+    outcomes: [
+      'Connected business operations',
+      'Greater financial and operational visibility',
+      'Better control over business resources',
+    ],
+  },
+
+  // 04. AUTOMATION
+  {
+    slug: 'business-automation',
+    id: 'automation',
+    icon: Workflow,
+    title: 'Business Process Automation',
+    shortTitle: 'Automation',
+
+    summary:
+      'Automated workflows and connected processes that reduce repetitive work, minimise errors and improve operational efficiency.',
+
+    intro:
+      'Repetitive manual processes consume valuable time and create unnecessary bottlenecks. We help businesses streamline operations through intelligent automation, structured workflows and system-driven processes that make everyday work faster, more consistent and easier to manage.',
+
+    heroLabel: 'Business Automation',
+    heroLines: ['Less Manual Work.', 'More Business Momentum.'],
+
+    visual: {
+      icons: [Workflow, RefreshCcw, Bot, Database, Layers, ShieldCheck],
+    },
+
+    capabilities: [
+      {
+        title: 'Business workflow automation',
+        text: 'Automate repetitive tasks and everyday operational processes.',
+      },
+      {
+        title: 'AI-powered automation',
+        text: 'Combine artificial intelligence with workflows to handle more complex tasks.',
+      },
+      {
+        title: 'Approval and notification systems',
+        text: 'Automate approvals, reminders, alerts and internal communication.',
+      },
+      {
+        title: 'Document automation',
+        text: 'Generate, process and organise business documents automatically.',
+      },
+      {
+        title: 'Data synchronisation',
+        text: 'Keep information consistent across applications and business platforms.',
+      },
+      {
+        title: 'Business process digitisation',
+        text: 'Replace paper-based activities and manual records with digital workflows.',
+      },
+      {
+        title: 'Legacy process modernisation',
+        text: 'Improve outdated operational processes through modern digital solutions.',
+      },
+    ],
+
+    outcomes: [
+      'Less repetitive administrative work',
+      'Faster and more consistent processes',
+      'Improved operational productivity',
+    ],
+  },
+
+  // 05. CLOUD & INTEGRATION
+  {
+    slug: 'cloud-integration',
+    id: 'cloud',
+    icon: CloudCog,
+    title: 'Cloud & System Integration',
+    shortTitle: 'Cloud & Integration',
+
+    summary:
+      'Secure cloud infrastructure, application deployment and system integrations that keep your digital ecosystem connected and accessible.',
+
+    intro:
+      'Modern businesses need reliable infrastructure and systems that communicate seamlessly. We help organisations deploy applications, establish cloud-ready environments and connect existing platforms through secure integrations and well-designed APIs.',
+
+    heroLabel: 'Cloud & Integration',
+    heroLines: ['Connected Systems.', 'Built for What Comes Next.'],
+
+    visual: {
+      icons: [Cloud, CloudCog, Database, Network, ShieldCheck, Layers],
+    },
+
+    capabilities: [
+      {
+        title: 'Cloud infrastructure',
+        text: 'Set up and configure cloud environments for business applications and services.',
+      },
+      {
+        title: 'Application deployment',
+        text: 'Deploy and configure web applications, backend services and production environments.',
+      },
+      {
+        title: 'Cloud migration',
+        text: 'Move applications and business systems towards modern cloud environments.',
+      },
+      {
+        title: 'API integration',
+        text: 'Connect internal applications, external services and third-party platforms.',
+      },
+      {
+        title: 'System integration',
+        text: 'Create seamless communication between disconnected business applications.',
+      },
+      {
+        title: 'Infrastructure security',
+        text: 'Implement secure configurations, access controls and SSL/TLS protection.',
+      },
+      {
+        title: 'Database infrastructure',
+        text: 'Configure and maintain reliable database environments and connections.',
+      },
+    ],
+
+    outcomes: [
+      'Reliable and accessible digital infrastructure',
+      'Better connectivity between business systems',
+      'A foundation ready for future growth',
+    ],
   },
 ];
 
@@ -114,12 +345,13 @@ export const SERVICES = RAW_SERVICES.map((s) => ({
   heroDescription: s.heroDescription || s.summary,
 }));
 
-/** Copy for the /services overview hero. */
+/** Services overview page */
 export const SERVICES_PAGE = {
-  eyebrow: 'Services',
+  eyebrow: 'Our Services',
   heroLines: ['Technology That Moves', 'Business Forward.'],
   heroDescription:
-    'We combine artificial intelligence, business software and modern engineering to help organisations solve problems, improve operations and create new opportunities.',
+    'From artificial intelligence and custom software to connected business systems, automation and cloud infrastructure, we build technology that helps businesses operate smarter and grow with confidence.',
 };
 
-export const findService = (slug) => SERVICES.find((s) => s.slug === slug);
+export const findService = (slug) =>
+  SERVICES.find((s) => s.slug === slug);
