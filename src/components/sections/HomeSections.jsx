@@ -784,10 +784,6 @@ export function LatestInsights() {
             title="Latest from Matumm Tech"
           />
 
-          <Button to="/insights" variant="secondary">
-            View all insights{" "}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
         </div>
 
         <div className="mt-12 divide-y divide-slate-200 border-y border-slate-200">
