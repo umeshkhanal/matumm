@@ -2,27 +2,51 @@ import { useEffect } from 'react';
 import { SITE } from '../config/site';
 
 function setMeta(attr, key, content) {
-  let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (!content) return;
 
-  if (!el) {
-    el = document.createElement('meta');
-    el.setAttribute(attr, key);
-    document.head.appendChild(el);
+  let element = document.head.querySelector(
+    `meta[${attr}="${key}"]`
+  );
+
+  if (!element) {
+    element = document.createElement('meta');
+    element.setAttribute(attr, key);
+    document.head.appendChild(element);
   }
 
-  el.setAttribute('content', content);
+  element.setAttribute('content', content);
 }
 
-function setCanonical(href) {
-  let link = document.head.querySelector('link[rel="canonical"]');
+function setCanonical(url) {
+  let canonical = document.head.querySelector(
+    'link[rel="canonical"]'
+  );
 
-  if (!link) {
-    link = document.createElement('link');
-    link.rel = 'canonical';
-    document.head.appendChild(link);
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonical);
   }
 
-  link.href = href;
+  canonical.setAttribute('href', url);
+}
+
+function getCanonicalUrl(path) {
+  const url = new URL(
+    path || window.location.pathname,
+    SITE.url
+  );
+
+  // Remove query parameters and hash fragments.
+  url.search = '';
+  url.hash = '';
+
+  // Keep the homepage slash, remove trailing slashes elsewhere.
+  if (url.pathname !== '/') {
+    url.pathname = url.pathname.replace(/\/+$/, '');
+  }
+
+  return url.href;
 }
 
 export function useSeo({
@@ -40,44 +64,44 @@ export function useSeo({
 
     const desc = description || SITE.description;
 
-    const url = new URL(
-      path ?? window.location.pathname,
-      SITE.url
-    ).href;
+    const canonicalUrl = getCanonicalUrl(path);
 
-    const img = new URL(
+    const imageUrl = new URL(
       image || SITE.ogImage,
       SITE.url
     ).href;
 
+    // Document title
     document.title = fullTitle;
 
     // Basic SEO
     setMeta('name', 'description', desc);
+
     setMeta(
       'name',
       'robots',
       noindex ? 'noindex, nofollow' : 'index, follow'
     );
 
-    // Canonical
-    setCanonical(url);
+    // Canonical URL
+    setCanonical(canonicalUrl);
 
     // Open Graph
     setMeta('property', 'og:title', fullTitle);
     setMeta('property', 'og:description', desc);
-    setMeta('property', 'og:url', url);
+    setMeta('property', 'og:url', canonicalUrl);
     setMeta('property', 'og:type', type);
     setMeta('property', 'og:site_name', SITE.name);
-    setMeta('property', 'og:image', img);
+    setMeta('property', 'og:image', imageUrl);
     setMeta('property', 'og:image:width', '1200');
     setMeta('property', 'og:image:height', '630');
+    setMeta('property', 'og:image:alt', `${SITE.name} preview`);
 
     // Twitter
     setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:title', fullTitle);
     setMeta('name', 'twitter:description', desc);
-    setMeta('name', 'twitter:image', img);
-    setMeta('name', 'twitter:url', url);
+    setMeta('name', 'twitter:image', imageUrl);
+    setMeta('name', 'twitter:url', canonicalUrl);
   }, [title, description, path, image, type, noindex]);
 }
