@@ -1,13 +1,7 @@
-import {
-  ArrowUpRight,
-  Clock,
-  Mail,
-  MessageCircle,
-  Phone,
-} from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
-import ContactForm from '../components/forms/ContactForm';
-import { useSeo } from '../hooks/useSeo';
+import { ArrowUpRight, Clock, Mail, MessageCircle, Phone } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import ContactForm from "../components/forms/ContactForm";
+import { useSeo } from "../hooks/useSeo";
 import {
   DISPLAY,
   DrawLine,
@@ -16,25 +10,25 @@ import {
   ServiceHero,
   Soft,
   VIEW,
-} from './Services';
+} from "./Services";
 
 const CONTACT_ITEMS = [
   {
     icon: Mail,
-    label: 'Email',
-    value: 'info@matumm.com',
-    href: 'mailto:info@matumm.com',
+    label: "Email",
+    value: "info@matumm.com",
+    href: "mailto:info@matumm.com",
   },
   {
     icon: Phone,
-    label: 'Phone',
-    value: '+971 55 353 1996',
-    href: 'tel:+971553531996',
+    label: "Phone",
+    value: "+971 55 353 1996",
+    href: "tel:+971553531996",
   },
   {
     icon: Clock,
-    label: 'Working Hours',
-    value: 'Monday – Friday, 9 AM – 5 PM',
+    label: "Working Hours",
+    value: "Monday – Friday, 9 AM – 5 PM",
   },
 ];
 
@@ -42,10 +36,10 @@ export default function Contact() {
   const reduce = useReducedMotion();
 
   useSeo({
-    title: 'Contact Us',
+    title: "Let's Build Something Intelligent Together",
     description:
-      'Talk to Matumm Tech about AI solutions, business software, web development or digital transformation.',
-    path: '/contact',
+      "Have a project in mind? Connect with Matumm Tech to discuss AI solutions, custom software, ERP systems, business automation and digital transformation.",
+    path: "/contact",
   });
 
   return (
@@ -53,12 +47,9 @@ export default function Contact() {
       {/* Hero */}
       <ServiceHero
         eyebrow="Contact"
-        lines={["Let's Build Something", 'Meaningful.']}
+        lines={["Let's Build Something", "Meaningful."]}
         description="Have a project in mind, a business challenge to solve, or an idea worth exploring? We'd like to hear about it."
-        breadcrumbs={[
-          { label: 'Home', to: '/' },
-          { label: 'Contact' },
-        ]}
+        breadcrumbs={[{ label: "Home", to: "/" }, { label: "Contact" }]}
       >
         <div className="flex flex-wrap gap-3">
           {CONTACT_ITEMS.filter((item) => item.href).map(
@@ -85,14 +76,10 @@ export default function Contact() {
       <section className="relative overflow-hidden bg-surface py-16 sm:py-24">
         <div className="container">
           <div className="grid items-start gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
-
             {/* Contact form */}
             <div className="min-w-0">
               <div className="flex items-center gap-4">
-                <DrawLine
-                  className="w-10 bg-[#35D68A] sm:w-14"
-                  delay={0.1}
-                />
+                <DrawLine className="w-10 bg-[#35D68A] sm:w-14" delay={0.1} />
 
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
                   Start a conversation
@@ -100,7 +87,7 @@ export default function Contact() {
               </div>
 
               <RevealLines
-                lines={['Tell us about', 'your project.']}
+                lines={["Tell us about", "your project."]}
                 delay={0.1}
                 className={`${DISPLAY} mt-6 text-3xl font-bold leading-[1.06] tracking-[-0.035em] text-[#071426] sm:text-4xl lg:text-5xl`}
               />
@@ -109,14 +96,11 @@ export default function Contact() {
                 delay={0.25}
                 className="mt-5 max-w-lg text-[15px] leading-7 text-slate-600"
               >
-                Tell us what you're working on, what you need, or what you
-                would like to improve. We'll take it from there.
+                Tell us what you're working on, what you need, or what you would
+                like to improve. We'll take it from there.
               </Soft>
 
-              <DrawLine
-                className="mt-9 w-full bg-slate-300"
-                delay={0.3}
-              />
+              <DrawLine className="mt-9 w-full bg-slate-300" delay={0.3} />
 
               <motion.div
                 initial={{
@@ -142,10 +126,7 @@ export default function Contact() {
             {/* Contact information */}
             <aside className="relative min-w-0 lg:pt-2">
               <div className="flex items-center gap-4">
-                <DrawLine
-                  className="w-10 bg-[#35D68A]"
-                  delay={0.15}
-                />
+                <DrawLine className="w-10 bg-[#35D68A]" delay={0.15} />
 
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">
                   Contact information
@@ -162,59 +143,61 @@ export default function Contact() {
                 delay={0.3}
                 className="mt-4 max-w-sm text-sm leading-7 text-slate-600"
               >
-                Prefer to speak directly? Reach out through any of the
-                channels below.
+                Prefer to speak directly? Reach out through any of the channels
+                below.
               </Soft>
 
               {/* Contact details */}
               <div className="mt-9 divide-y divide-slate-200 border-y border-slate-200">
-                {CONTACT_ITEMS.map(({ icon: Icon, label, value, href }, index) => (
-                  <motion.div
-                    key={label}
-                    initial={{
-                      opacity: 0,
-                      x: reduce ? 0 : 16,
-                    }}
-                    whileInView={{
-                      opacity: 1,
-                      x: 0,
-                    }}
-                    viewport={VIEW}
-                    transition={{
-                      duration: 0.65,
-                      delay: reduce ? 0 : index * 0.1,
-                      ease: EASE,
-                    }}
-                    className="group flex items-center gap-4 py-6"
-                  >
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-emerald-700 transition-all duration-300 group-hover:border-[#35D68A]/50 group-hover:bg-emerald-50">
-                      <Icon
-                        className="h-[19px] w-[19px]"
-                        strokeWidth={1.6}
-                        aria-hidden="true"
-                      />
-                    </span>
+                {CONTACT_ITEMS.map(
+                  ({ icon: Icon, label, value, href }, index) => (
+                    <motion.div
+                      key={label}
+                      initial={{
+                        opacity: 0,
+                        x: reduce ? 0 : 16,
+                      }}
+                      whileInView={{
+                        opacity: 1,
+                        x: 0,
+                      }}
+                      viewport={VIEW}
+                      transition={{
+                        duration: 0.65,
+                        delay: reduce ? 0 : index * 0.1,
+                        ease: EASE,
+                      }}
+                      className="group flex items-center gap-4 py-6"
+                    >
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-emerald-700 transition-all duration-300 group-hover:border-[#35D68A]/50 group-hover:bg-emerald-50">
+                        <Icon
+                          className="h-[19px] w-[19px]"
+                          strokeWidth={1.6}
+                          aria-hidden="true"
+                        />
+                      </span>
 
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-                        {label}
-                      </p>
-
-                      {href ? (
-                        <a
-                          href={href}
-                          className="mt-1.5 block break-words text-sm font-semibold text-[#071426] transition-colors duration-300 hover:text-emerald-700"
-                        >
-                          {value}
-                        </a>
-                      ) : (
-                        <p className="mt-1.5 text-sm font-semibold text-[#071426]">
-                          {value}
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                          {label}
                         </p>
-                      )}
-                    </div>
-                  </motion.div>
-                ))}
+
+                        {href ? (
+                          <a
+                            href={href}
+                            className="mt-1.5 block break-words text-sm font-semibold text-[#071426] transition-colors duration-300 hover:text-emerald-700"
+                          >
+                            {value}
+                          </a>
+                        ) : (
+                          <p className="mt-1.5 text-sm font-semibold text-[#071426]">
+                            {value}
+                          </p>
+                        )}
+                      </div>
+                    </motion.div>
+                  ),
+                )}
               </div>
 
               {/* WhatsApp */}

@@ -281,8 +281,7 @@ export function ServiceHero({
               </Soft>
             )}
           </div>
-          {eyebrow!=="Contact" && <HeroVisual />}
-          
+          {eyebrow !== "Contact" && <HeroVisual />}
         </div>
       </motion.div>
     </section>
@@ -481,9 +480,9 @@ function ServiceSection({ service, index }) {
 
 export default function Services() {
   useSeo({
-    title: "Services",
+    title: "Technology Services That Move Businesses Forward",
     description:
-      "AI solutions, business and financial software, web and software development, and digital transformation services from Matumm Tech.",
+      "Explore Matumm Tech's AI solutions, custom software development, ERP and business systems, workflow automation, and cloud integration services.",
     path: "/services",
   });
 

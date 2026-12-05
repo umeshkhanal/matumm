@@ -686,7 +686,11 @@ function FounderPanel({ founder, index }) {
               aria-label={`${founder.name} on LinkedIn (opens in a new tab)`}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors duration-300 hover:border-cyan-300/60 hover:bg-cyan-300/10 hover:text-cyan-300 focus-visible:border-cyan-300 focus-visible:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60"
             >
-              <Linkedin className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+              <Linkedin
+                className="h-5 w-5"
+                strokeWidth={1.6}
+                aria-hidden="true"
+              />
             </a>
           </Soft>
         </div>
@@ -1051,9 +1055,9 @@ function FutureDirection() {
 
 export default function About() {
   useSeo({
-    title: "About Us",
+    title: "Who We Are & What We Build",
     description:
-      "Matumm Tech is an AI and software company building intelligent software, AI-powered solutions and digital systems designed to solve real problems.",
+      "Get to know Matumm Tech, our vision, expertise and commitment to building intelligent software, AI-powered applications and business technology solutions.",
     path: "/about",
   });
 
