@@ -19,14 +19,14 @@ import { assets } from "../assets/assets";
 const FOUNDERS = [
   {
     name: "Matrika Dhamala",
-    role: "AI & Software Engineer",
+    role: "Founder",
     initials: "MD",
     photo: assets.mat,
     linkedin: "https://www.linkedin.com/in/matrika-dhamala-770390200/",
   },
   {
     name: "Umesh Khanal",
-    role: "AI & Software Engineer",
+    role: "Founder & Software Engineer",
     initials: "UK",
     photo: assets.umm,
     linkedin: "https://www.linkedin.com/in/umesh-khanal/",
