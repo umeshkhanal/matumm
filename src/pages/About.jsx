@@ -1,5 +1,13 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import { Compass, Eye, Globe2, Linkedin, Rocket, Target } from "lucide-react";
+import {
+  Compass,
+  Eye,
+  Globe,
+  Globe2,
+  Linkedin,
+  Rocket,
+  Target,
+} from "lucide-react";
 import {
   motion,
   useReducedMotion,
@@ -23,6 +31,7 @@ const FOUNDERS = [
     initials: "MD",
     photo: assets.mat,
     linkedin: "https://www.linkedin.com/in/matrika-dhamala-770390200/",
+    bio: "Leads Matumm Tech with a focus on building reliable, human-centered software.",
   },
   {
     name: "Umesh Khanal",
@@ -30,8 +39,39 @@ const FOUNDERS = [
     initials: "UK",
     photo: assets.umm,
     linkedin: "https://www.linkedin.com/in/umesh-khanal/",
+    website: null,
   },
 ];
+
+const TEAM = [
+  {
+    name: "Matrika Dhamala",
+    role: "Senior AI Engineer",
+    initials: "MD",
+    photo: assets.mat,
+    linkedin: "https://www.linkedin.com/in/matrika-dhamala-770390200/",
+    website: "https://matrika-data.netlify.app",
+  },
+  {
+    name: "Umesh Khanal",
+    role: "Senior Software Engineer",
+    initials: "UK",
+    photo: assets.umm,
+    linkedin: "https://www.linkedin.com/in/umesh-khanal/",
+    website: "https://umeshkhanal.vercel.app",
+  },
+  {
+    name: "Anil Timilsena",
+    role: "Software Developer",
+    initials: "AT",
+    photo: assets.anil,
+    linkedin: null,
+    website: "https://aniltimilsena1.tech",
+  },
+];
+
+const LINK_BTN =
+  "flex items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors duration-300 hover:border-cyan-300/60 hover:bg-cyan-300/10 hover:text-cyan-300 focus-visible:border-cyan-300 focus-visible:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60";
 
 const FUTURE = [
   {
@@ -699,6 +739,108 @@ function FounderPanel({ founder, index }) {
   );
 }
 
+function TeamCard({ member, index }) {
+  const reduce = useReducedMotion();
+  const desktop = useIsDesktop();
+  const d = desktop ? index * 0.1 : 0;
+
+  const variants = reduce
+    ? {
+        hidden: { opacity: 0 },
+        show: { opacity: 1, transition: { duration: 0.4 } },
+      }
+    : {
+        hidden: { opacity: 0, y: 12 },
+        show: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.55, delay: d, ease: EASE },
+        },
+      };
+
+  return (
+    <motion.article
+      initial="hidden"
+      whileInView="show"
+      viewport={FOUNDER_VIEW}
+      variants={variants}
+      className="group flex items-center gap-4"
+    >
+      {/* Circular avatar */}
+      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-[#0A1020] to-[#050A14] ring-1 ring-white/10 transition-shadow duration-500 group-hover:ring-cyan-300/50 sm:h-16 sm:w-16">
+        {member.photo ? (
+          <img
+            src={member.photo}
+            alt={member.name}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+          />
+        ) : (
+          <>
+            <Glow
+              className="-bottom-4 -right-3 h-12 w-12 bg-cyan-400/15 blur-[40px]"
+              duration={16 + index * 2}
+              drift={8}
+            />
+            <span
+              aria-hidden="true"
+              style={{ WebkitTextStroke: "1px rgba(103,232,249,0.3)" }}
+              className="absolute inset-0 flex select-none items-center justify-center font-display text-base font-bold leading-none text-transparent transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+            >
+              {member.initials}
+            </span>
+          </>
+        )}
+      </div>
+
+      {/* Identity + links */}
+      <div>
+        <h4 className="text-sm font-semibold leading-snug text-white">
+          {member.name}
+        </h4>
+        <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.15em] text-cyan-300">
+          {member.role}
+        </p>
+
+        {(member.linkedin || member.website) && (
+          <div className="mt-1.5 flex items-center gap-1.5">
+            {member.linkedin && (
+              <a
+                href={member.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${member.name} on LinkedIn (opens in a new tab)`}
+                className={`h-6 w-6 ${LINK_BTN}`}
+              >
+                <Linkedin
+                  className="h-3 w-3"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+              </a>
+            )}
+            {member.website && (
+              <a
+                href={member.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${member.name} website (opens in a new tab)`}
+                className={`h-6 w-6 ${LINK_BTN}`}
+              >
+                <Globe
+                  className="h-3 w-3"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </motion.article>
+  );
+}
 function Founders() {
   return (
     <section className="relative overflow-hidden bg-[#050A14] py-24 sm:py-36">
@@ -734,6 +876,20 @@ function Founders() {
             <FounderPanel key={f.name} founder={f} index={i} />
           ))}
         </div>
+        {/* Team */}
+        {TEAM.length > 0 && (
+          <div className="mt-16 sm:mt-20">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300">
+              THE PEOPLE WHO MAKE IT HAPPEN
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-start gap-x-8 gap-y-6 sm:gap-x-10">
+              {TEAM.map((member, i) => (
+                <TeamCard key={member.name} member={member} index={i} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
